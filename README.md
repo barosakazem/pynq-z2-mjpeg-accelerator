@@ -24,14 +24,14 @@ This repository accompanies the technical whitepaper of the same title.
 ## System Architecture
 
 ```
-+---------------------+          AXI4-Stream          +----------------------+
-|   ARM Cortex-A9     |  ===========================  |   Artix-7 PL Fabric  |
-|   (PetaLinux)       |                               |                      |
++---------------------+          AXI4-Stream           +----------------------+
+|   ARM Cortex-A9     |  ===========================   |   Artix-7 PL Fabric  |
+|   (PetaLinux)       |                                |                      |
 |                     |  <--- Compressed Bitstream --- |  Huffman Encoder     |
-|  GStreamer Pipeline  |                               |  DCT Pipeline        |
+|  GStreamer Pipeline |                                |  DCT Pipeline        |
 |  Adaptive QP Ctrl   |  --- Raw Frame Data -------->  |  AXI Stream IF       |
-|  DMA Driver         |                               |                      |
-+---------------------+          AXI4-Lite            +----------------------+
+|  DMA Driver         |                                |                      |
++---------------------+          AXI4-Lite             +----------------------+
          |               (Control/Status Registers)
          |
     PetaLinux
